@@ -1,0 +1,459 @@
+/* Road Network Inspector (RoadNetworkEditor.cs). Colours are variables on .rn-root; .rn-light swaps them for the
+   light editor skin. Rules that restyle Unity's own controls are prefixed with .rn-root so they outrank the editor
+   theme's selectors. */
+
+.rn-root {
+    --rn-surface: #2b2c30;
+    --rn-surface-2: #34353a;
+    --rn-surface-hover: #3b3c42;
+    --rn-border: #3e3f45;
+    --rn-text: #e6e7ea;
+    --rn-muted: #8d9099;
+    --rn-accent: #7aa2ff;
+    --rn-accent-soft: rgba(122, 162, 255, 0.16);
+    --rn-accent-line: rgba(122, 162, 255, 0.5);
+    --rn-live: #5fd38d;
+    --rn-live-soft: rgba(95, 211, 141, 0.16);
+    --rn-danger: #f07a7a;
+    --rn-danger-soft: rgba(240, 122, 122, 0.14);
+    --rn-point: #7aa2ff;
+    --rn-plaza: #c08cff;
+    --rn-wall: #4fc7c0;
+    --rn-road: #e5b45a;
+    --rn-many: #a3a7b0;
+    --rn-asphalt: #3f4148;
+    --rn-pavement: #7d8089;
+
+    padding-top: 4px;
+}
+
+.rn-root.rn-light {
+    --rn-surface: #ececee;
+    --rn-surface-2: #e0e0e4;
+    --rn-surface-hover: #f7f7f8;
+    --rn-border: #c3c3c9;
+    --rn-text: #1d1e22;
+    --rn-muted: #66696f;
+    --rn-accent: #2f6be0;
+    --rn-accent-soft: rgba(47, 107, 224, 0.12);
+    --rn-accent-line: rgba(47, 107, 224, 0.45);
+    --rn-live: #1f9d55;
+    --rn-live-soft: rgba(31, 157, 85, 0.13);
+    --rn-danger: #c93c3c;
+    --rn-danger-soft: rgba(201, 60, 60, 0.1);
+    --rn-point: #2f6be0;
+    --rn-plaza: #8a4ad8;
+    --rn-wall: #148f88;
+    --rn-road: #b4740c;
+    --rn-many: #5f636b;
+    --rn-asphalt: #5a5d66;
+    --rn-pavement: #a9acb4;
+}
+
+/* cards */
+
+.rn-card {
+    background-color: var(--rn-surface);
+    border-width: 1px;
+    border-color: var(--rn-border);
+    border-radius: 6px;
+    padding: 10px 10px 10px 10px;
+    margin-bottom: 8px;
+}
+
+.rn-section-title {
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    color: var(--rn-muted);
+    margin: 0 0 6px 0;
+    padding: 0;
+}
+
+.rn-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.rn-wrap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.rn-spacer {
+    flex-grow: 1;
+}
+
+.rn-muted {
+    color: var(--rn-muted);
+    white-space: normal;
+}
+
+/* hero: title, stats, Edit Roads */
+
+.rn-title {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--rn-text);
+    margin: 0;
+    padding: 0;
+}
+
+.rn-stats {
+    flex-direction: row;
+    margin: 8px 0 10px 0;
+}
+
+.rn-stat {
+    flex-grow: 1;
+    flex-basis: 0;
+    background-color: var(--rn-surface-2);
+    border-radius: 5px;
+    padding: 5px 6px 5px 6px;
+    margin-right: 4px;
+}
+
+.rn-stat--last {
+    margin-right: 0;
+}
+
+.rn-stat__value {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--rn-text);
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+.rn-stat__label {
+    font-size: 9px;
+    color: var(--rn-muted);
+    -unity-text-align: middle-center;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+/* buttons */
+
+.rn-root .rn-btn {
+    height: 24px;
+    margin: 0 4px 0 0;
+    padding: 0 10px 0 10px;
+    border-radius: 5px;
+    border-width: 1px;
+    border-color: var(--rn-border);
+    background-color: var(--rn-surface-2);
+    color: var(--rn-text);
+}
+
+.rn-root .rn-btn:hover {
+    background-color: var(--rn-surface-hover);
+}
+
+.rn-root .rn-btn:disabled {
+    opacity: 0.45;
+}
+
+.rn-root .rn-btn--grow {
+    flex-grow: 1;
+}
+
+.rn-root .rn-btn--primary {
+    height: 30px;
+    -unity-font-style: bold;
+    background-color: var(--rn-accent-soft);
+    border-color: var(--rn-accent-line);
+    color: var(--rn-accent);
+}
+
+.rn-root .rn-btn--primary:hover {
+    background-color: var(--rn-accent-line);
+    color: var(--rn-text);
+}
+
+.rn-root .rn-btn--live {
+    background-color: var(--rn-live-soft);
+    border-color: var(--rn-live);
+    color: var(--rn-live);
+}
+
+.rn-root .rn-btn--live:hover {
+    background-color: var(--rn-live-soft);
+    color: var(--rn-text);
+}
+
+.rn-root .rn-btn--danger {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: var(--rn-danger);
+    color: var(--rn-danger);
+}
+
+.rn-root .rn-btn--danger:hover {
+    background-color: var(--rn-danger-soft);
+}
+
+.rn-root .rn-btn--small {
+    height: 20px;
+    font-size: 11px;
+    padding: 0 7px 0 7px;
+}
+
+.rn-actions {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+/* selection header */
+
+.rn-sel-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.rn-badge {
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    border-radius: 9px;
+    padding: 2px 8px 2px 8px;
+    margin: 0 8px 0 0;
+    border-width: 1px;
+}
+
+.rn-badge--point { color: var(--rn-point); border-color: var(--rn-point); }
+.rn-badge--plaza { color: var(--rn-plaza); border-color: var(--rn-plaza); }
+.rn-badge--wall { color: var(--rn-wall); border-color: var(--rn-wall); }
+.rn-badge--road { color: var(--rn-road); border-color: var(--rn-road); }
+.rn-badge--many { color: var(--rn-many); border-color: var(--rn-many); }
+
+.rn-sel-title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: var(--rn-text);
+    margin: 0;
+    padding: 0;
+}
+
+.rn-sel-subtitle {
+    color: var(--rn-muted);
+    margin: 1px 0 0 0;
+    padding: 0;
+}
+
+/* info rows: label on the left, value on the right */
+
+.rn-info {
+    flex-direction: row;
+    align-items: center;
+    min-height: 20px;
+    padding: 1px 3px 1px 3px;
+}
+
+.rn-info__label {
+    width: 40%;
+    color: var(--rn-muted);
+    margin: 0;
+    padding: 0;
+}
+
+.rn-info__value {
+    flex-grow: 1;
+    flex-shrink: 1;
+    color: var(--rn-text);
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+}
+
+.rn-divider {
+    height: 1px;
+    background-color: var(--rn-border);
+    margin: 8px 0 8px 0;
+}
+
+/* chips: links to other parts of the network */
+
+.rn-root .rn-chip {
+    height: 20px;
+    margin: 0 4px 4px 0;
+    padding: 0 8px 0 8px;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: var(--rn-border);
+    background-color: var(--rn-surface-2);
+    color: var(--rn-text);
+    font-size: 11px;
+}
+
+.rn-root .rn-chip:hover {
+    border-color: var(--rn-accent-line);
+    color: var(--rn-accent);
+}
+
+/* segmented control */
+
+.rn-segmented {
+    flex-direction: row;
+    flex-grow: 1;
+    background-color: var(--rn-surface-2);
+    border-radius: 5px;
+    padding: 2px 2px 2px 2px;
+}
+
+.rn-root .rn-segment {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 20px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--rn-muted);
+}
+
+.rn-root .rn-segment:hover {
+    color: var(--rn-text);
+}
+
+.rn-root .rn-segment--on {
+    background-color: var(--rn-accent-soft);
+    color: var(--rn-accent);
+    -unity-font-style: bold;
+}
+
+/* a hand-built field row; its label matches Unity's aligned field labels */
+.rn-field-label {
+    width: 40%;
+    margin: 0;
+    padding: 0 0 0 3px;
+}
+
+.rn-field-row {
+    flex-direction: row;
+    align-items: center;
+    margin: 2px 0 2px 0;
+}
+
+/* empty state */
+
+.rn-empty {
+    align-items: center;
+    padding: 6px 0 2px 0;
+}
+
+.rn-empty__title {
+    -unity-font-style: bold;
+    color: var(--rn-text);
+    margin-bottom: 2px;
+}
+
+.rn-hint {
+    flex-direction: row;
+    align-items: center;
+    align-self: stretch;
+    margin-top: 4px;
+}
+
+.rn-key {
+    width: 116px;
+    flex-shrink: 0;
+    font-size: 10px;
+    -unity-text-align: middle-center;
+    background-color: var(--rn-accent-soft);
+    color: var(--rn-text);
+    border-radius: 4px;
+    padding: 2px 4px 2px 4px;
+    margin: 0 8px 0 0;
+}
+
+.rn-hint__text {
+    flex-shrink: 1;
+    color: var(--rn-muted);
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+
+.rn-tip {
+    margin-top: 8px;
+    padding: 6px 8px 6px 8px;
+    border-radius: 5px;
+    border-left-width: 2px;
+    border-left-color: var(--rn-accent-line);
+    background-color: var(--rn-accent-soft);
+    color: var(--rn-muted);
+    white-space: normal;
+    font-size: 11px;
+}
+
+/* profile: a to-scale cross-section of the street */
+
+.rn-section {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.rn-section-diagram {
+    flex-direction: row;
+    align-items: flex-end;
+    height: 46px;
+    margin: 4px 0 2px 0;
+}
+
+.rn-xs-walk {
+    background-color: var(--rn-pavement);
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    justify-content: center;
+    min-width: 2px;
+}
+
+.rn-xs-road {
+    background-color: var(--rn-asphalt);
+    height: 22px;
+    justify-content: center;
+    min-width: 2px;
+}
+
+.rn-xs-text {
+    font-size: 10px;
+    color: #f2f2f4;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.rn-xs-caption {
+    font-size: 10px;
+    color: var(--rn-muted);
+    -unity-text-align: middle-center;
+    margin-bottom: 6px;
+}
+
+.rn-root .rn-foldout > .unity-foldout__toggle {
+    margin-left: 0;
+}
+
+.rn-root .rn-foldout .unity-foldout__text {
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    color: var(--rn-muted);
+}
+
+.rn-root .rn-foldout > .unity-foldout__content {
+    margin-left: 0;
+}
+
+.rn-group-title {
+    font-size: 10px;
+    color: var(--rn-muted);
+    margin: 8px 0 2px 3px;
+    padding: 0;
+}
